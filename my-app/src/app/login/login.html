@@ -1,0 +1,71 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="logo-section">
+      <h1>MPloyChek</h1>
+      <p>Digital Background Verification Portal</p>
+    </div>
+
+    <h2>Welcome Back</h2>
+
+    <form (ngSubmit)="login()">
+
+      <div class="input-group">
+
+        <label>User ID</label>
+
+        <input
+          type="text"
+          placeholder="Enter User ID"
+          [(ngModel)]="userId"
+          name="userId"
+          required
+        />
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          placeholder="Enter Password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Select Role</label>
+
+        <select
+          [(ngModel)]="role"
+          name="role"
+        >
+
+          <option value="General User">
+            General User
+          </option>
+
+          <option value="Admin">
+            Admin
+          </option>
+
+        </select>
+
+      </div>
+
+      <button type="submit">
+        Login
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

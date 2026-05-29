@@ -1,0 +1,57 @@
+<div class="dashboard-container">
+
+  <div class="navbar">
+    <h2>Dashboard</h2>
+
+    <div class="nav-actions">
+      <span class="role">
+        {{ currentUser?.role }}
+      </span>
+
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <ng-container *ngIf="loading; else usersTable">
+    <h3>Loading Users...</h3>
+  </ng-container>
+
+  <ng-template #usersTable>
+
+    <table *ngIf="users.length > 0; else noUsers">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Role</th>
+
+          <th *ngIf="currentUser?.role === 'Admin'">
+            Actions
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.role }}</td>
+
+          <td *ngIf="currentUser?.role === 'Admin'">
+            <button class="delete-btn" (click)="deleteUser(user.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </ng-template>
+
+  <ng-template #noUsers>
+    <h3>No users found</h3>
+  </ng-template>
+
+</div>
